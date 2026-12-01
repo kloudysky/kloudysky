@@ -67,6 +67,178 @@ html {
   transition: stroke-dashoffset 1s var(--ease) 0.1s;
 }
 
+/*
+ * The five-year strip. Timeline.tsx gives every part its start (--s) and length (--l)
+ * in months and the strip its --total, so one duration (--draw) spreads across all
+ * three lanes and they stay in step. It plays once on load and then never repaints.
+ */
+.strip {
+  --draw: 2.4s;
+  --wait: 0.35s;
+  --label: 9px;
+}
+
+.strip-lane {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  height: 34px;
+}
+
+.strip-lane > p,
+.strip-track span {
+  font-family: var(--font-jetbrains-mono);
+  font-size: var(--label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.strip-lane > p {
+  letter-spacing: 0.14em;
+  color: theme('colors.faint');
+}
+
+.strip-track {
+  position: relative;
+}
+
+.strip-track span {
+  display: block;
+  letter-spacing: 0.06em;
+  color: theme('colors.muted');
+}
+
+.strip-span,
+.strip-tick {
+  position: absolute;
+  cursor: pointer;
+  outline: none;
+}
+
+.strip-span {
+  top: 4px;
+  height: 30px;
+  padding-right: 3px;
+}
+
+.strip-span i {
+  display: block;
+  height: 3px;
+  background: theme('colors.hair2');
+  transform-origin: left;
+  animation: strip-draw calc(var(--l) / var(--total) * var(--draw)) linear
+    calc(var(--s) / var(--total) * var(--draw) + var(--wait)) both;
+}
+
+.strip-span span {
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: strip-fade 0.45s ease-out calc(var(--s) / var(--total) * var(--draw) + var(--wait)) both;
+}
+
+.strip-span:hover i,
+.strip-span:focus-visible i,
+.strip-span-lit i {
+  background: theme('colors.fg');
+}
+
+.strip-span:hover span,
+.strip-span:focus-visible span,
+.strip-span-lit span {
+  color: theme('colors.fg');
+}
+
+/* The newest, narrowest span: its label hangs off the right edge and lands last. */
+.strip-span-lit span {
+  float: right;
+  overflow: visible;
+  animation: strip-land 0.5s var(--ease) calc(var(--draw) + var(--wait)) both;
+}
+
+.strip-span-spectrum i {
+  background: linear-gradient(90deg, #ffcc00, #ff6633, #6666ff);
+  opacity: 0.7;
+}
+
+.strip-span-spectrum:hover i,
+.strip-span-spectrum:focus-visible i {
+  background: linear-gradient(90deg, #ffcc00, #ff6633, #6666ff);
+  opacity: 1;
+}
+
+.strip-tick {
+  top: 0;
+  height: 11px;
+  border-left: 1px solid theme('colors.fg');
+  transform-origin: top;
+  animation: strip-drop 0.3s ease-out calc(var(--s) / var(--total) * var(--draw) + var(--wait)) both;
+}
+
+/* A one-pixel line is no target, so the tick borrows the space around it. */
+.strip-tick::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: -3px;
+  width: 18px;
+  height: 32px;
+}
+
+.strip-tick:hover,
+.strip-tick:focus-visible {
+  border-left-width: 3px;
+  margin-left: -1px;
+}
+
+.strip-tick span {
+  margin: 12px 0 0 -1px;
+  color: theme('colors.fg');
+  transform: translateX(-50%);
+}
+
+.strip-years {
+  height: 16px;
+}
+
+.strip-years span {
+  position: absolute;
+  top: 0;
+  color: theme('colors.faint');
+  transform: translateX(-50%);
+  animation: strip-fade 0.45s ease-out calc(var(--s) / var(--total) * var(--draw) + var(--wait)) both;
+}
+
+@media (min-width: 640px) {
+  .strip-lane {
+    grid-template-columns: 58px 1fr;
+  }
+}
+
+@keyframes strip-draw {
+  from { transform: scaleX(0); }
+}
+
+@keyframes strip-fade {
+  from { opacity: 0; }
+}
+
+@keyframes strip-drop {
+  from { opacity: 0; transform: scaleY(0); }
+}
+
+@keyframes strip-land {
+  from { opacity: 0; transform: translateY(5px); }
+}
+
+/* The detail panel and its tap sheet rise once as they appear. */
+.detail-in {
+  animation: detail-in 0.2s var(--ease);
+}
+
+@keyframes detail-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js .reveal,
   .js .rail-lift > * {
@@ -78,6 +250,12 @@ html {
   .js .hero-mark path {
     stroke-dashoffset: 0 !important;
     transition: none !important;
+  }
+
+  /* A shortened duration would still leave the strip hidden for its delay. */
+  .strip *,
+  .detail-in {
+    animation: none !important;
   }
 
   *,

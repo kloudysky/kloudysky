@@ -28,12 +28,15 @@ export type Section = {
   readonly entries: readonly Entry[];
 };
 
+/** Set on parts too short or too crowded to carry a label at phone width. The part still opens its details. */
+type PhoneLabel = { readonly hideLabelOnPhone?: true };
+
 /** A month as 'YYYY-MM'. */
 type Month = `${number}-${number}`;
 
 export type TimelinePart =
-  | { readonly from: Month; /** Null runs to the present. */ readonly to: Month | null; readonly label: string; readonly entry: string; readonly tone: 'plain' | 'lit' | 'spectrum' }
-  | { readonly at: Month; readonly label: string; readonly entry: string };
+  | { readonly from: Month; /** Null runs to the present. */ readonly to: Month | null; readonly label: string; readonly entry: string; readonly tone: 'plain' | 'lit' | 'spectrum' } & PhoneLabel
+  | { readonly at: Month; readonly label: string; readonly entry: string } & PhoneLabel;
 
 export type Post = {
   readonly title: string;
@@ -247,7 +250,7 @@ export const timeline = {
       label: 'Amazon',
       parts: [
         { from: '2021-09', to: '2024-07', label: 'Security tooling', entry: 'security', tone: 'plain' },
-        { from: '2024-07', to: '2025-04', label: 'Partner', entry: 'partner', tone: 'plain' },
+        { from: '2024-07', to: '2025-04', label: 'Partner', entry: 'partner', tone: 'plain', hideLabelOnPhone: true },
         { from: '2025-04', to: null, label: 'EC2 capacity', entry: 'ec2', tone: 'plain' },
         { at: '2023-07', label: 'SDE II', entry: 'promotion' },
       ],
@@ -260,7 +263,7 @@ export const timeline = {
       label: 'Aeon',
       parts: [
         { from: '2025-12', to: null, label: 'Karaoke', entry: 'karaoke', tone: 'spectrum' },
-        { at: '2026-10', label: 'Mixer', entry: 'mixer' },
+        { at: '2026-10', label: 'Mixer', entry: 'mixer', hideLabelOnPhone: true },
         { at: '2026-11', label: '', entry: 'runnerbox' },
       ],
     },

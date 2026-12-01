@@ -20,6 +20,8 @@ export default function Timeline() {
   const januaries = Array.from({ length: today.getFullYear() - startYear }, (_, i) => startYear + i + 1);
 
   const renderPart = (part: TimelinePart) => {
+    const label = <span className={part.hideLabelOnPhone ? 'strip-wide-only' : undefined}>{part.label}</span>;
+
     if ('at' in part) {
       const at = offsetOf(part.at);
       return (
@@ -30,7 +32,7 @@ export default function Timeline() {
           className="strip-tick"
           style={{ left: percent(at), '--s': at } as React.CSSProperties}
         >
-          <span>{part.label}</span>
+          {label}
         </div>
       );
     }
@@ -46,7 +48,7 @@ export default function Timeline() {
         style={{ left: percent(from), width: percent(length), '--s': from, '--l': length } as React.CSSProperties}
       >
         <i />
-        <span>{part.label}</span>
+        {label}
       </div>
     );
   };

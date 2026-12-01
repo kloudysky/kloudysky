@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+  Source for public/adam-cloud-ko-resume.pdf. After editing, regenerate from apps/cloudko:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+    --print-to-pdf=public/adam-cloud-ko-resume.pdf resume/resume.html
+  It must stay on one Letter page. Amazon facts follow the public career summary's wording.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adam Cloud Ko, Resume</title>
+<style>
+  @page { size: letter; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.9pt;
+    line-height: 1.31;
+    color: #111;
+    padding: 24pt 40pt 0;
+    -webkit-print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: Menlo, "SF Mono", Consolas, monospace; font-size: 7.2pt; letter-spacing: 0.04em; color: #555; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; }
+  h1 { font-size: 23pt; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .role { margin-top: 5pt; font-size: 10pt; font-weight: 500; }
+  .contact { text-align: right; line-height: 1.55; }
+  .summary { margin-top: 8pt; font-size: 9.2pt; line-height: 1.38; }
+
+  h2 {
+    display: flex; align-items: center; gap: 8pt;
+    margin: 8pt 0 3pt;
+    font-family: Menlo, "SF Mono", Consolas, monospace;
+    font-size: 7.2pt; font-weight: 400; text-transform: uppercase; letter-spacing: 0.16em; color: #555;
+  }
+  h2::after { content: ""; flex: 1; height: 0.6pt; background: #bbb; }
+
+  .org { display: flex; justify-content: space-between; align-items: baseline; margin-top: 5pt; }
+  .org:first-of-type { margin-top: 0; }
+  .org b { font-size: 10.4pt; font-weight: 700; letter-spacing: -0.01em; }
+  .org span { font-weight: 400; }
+  .team { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4pt; }
+  .team b { font-weight: 600; }
+  .team i { font-style: normal; color: #444; }
+  .scope { color: #333; }
+  ul { padding-left: 11pt; margin-top: 1pt; }
+  li { margin-bottom: 1pt; padding-left: 1pt; }
+  li::marker { color: #888; }
+  .skills { display: grid; grid-template-columns: 82pt 1fr; row-gap: 1.5pt; }
+  .skills b { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Adam Cloud Ko</h1>
+    <p class="role">Software engineer and product lead</p>
+  </div>
+  <p class="contact mono">
+    Austin, TX<br>
+    <a href="https://cloudko.dev">cloudko.dev</a><br>
+    <a href="https://www.linkedin.com/in/kloudysky/">linkedin.com/in/kloudysky</a> · <a href="https://github.com/kloudysky">github.com/kloudysky</a>
+  </p>
+</header>
+
+<p class="summary">Five years at Amazon across cloud security, marketplace ML, and CPU and GPU capacity for all of Amazon. Co-started ADE, the agentic development environment that hundreds of Amazon and AWS engineers use every day, and lead its product, architecture and releases. Outside Amazon, founder of a karaoke company with its own low-latency audio engine and an open-source CI runner. Before engineering, ran a technical recruiting firm for five years.</p>
+
+<h2>Experience</h2>
+
+<div class="org"><p><b>Amazon</b> <span>· Software Development Engineer II · Austin, TX</span></p><p class="mono">Sept 2021 – Present</p></div>
+
+<div class="team"><p><b>ADE (Agentic Development Environment)</b> <i>· Co-builder and product lead, beside the main role</i></p><p class="mono">Aug 2026 – Present</p></div>
+<ul>
+  <li>Co-started, with one other engineer, a desktop and web environment for running coding agents (Claude Code, Codex, Kiro), on the open-source T3 Code base. Hundreds of Amazon and AWS engineers use it daily for real development.</li>
+  <li>Lead the product, client architecture and release process. Wrote the requirements document and own signed, self-updating builds with candidate and stable channels, promoted only after a launch test passes.</li>
+  <li>Set up a contributor program with automated review on every change and a two-working-day review turnaround. Engineers from other teams merge code, and I review it.</li>
+  <li>Directed dozens of parallel coding agents to land 2,200+ merged changes in under four months, with one revert in 2,600+ commits (I fix forward) and about 9 in 10 feature and fix commits touching a test.</li>
+  <li>Planned and ran a live swap of the core engine to an event-sourced orchestrator in two days, with nothing lost in the import.</li>
+</ul>
+
+<div class="team"><p><b>EC2 capacity planning</b> <i>· CPU and GPU capacity across all of Amazon, including GPU planning with Bedrock</i></p><p class="mono">Apr 2025 – Present</p></div>
+<ul>
+  <li>Led design and delivery of a production milestone in a cross-team migration spanning packages owned by several teams. Re-scoped it with evidence in design review, and reviewers adopted the new scope.</li>
+  <li>Designed a faster capacity delivery path for eligible requests and built it with teammates. Launched November 2025.</li>
+  <li>Built cost transfer for reserved capacity end to end. Traced failed transfers to another team's dependency and got it fixed.</li>
+  <li>Ran a bulk reclaim of reserved capacity in many batches with zero failures. Built an MCP server for the operations runbook.</li>
+</ul>
+
+<div class="team"><p><b>Partner systems and marketplace</b> <i>· AWS</i></p><p class="mono">Jul 2024 – Mar 2025</p></div>
+<ul>
+  <li>Productionized a marketplace ranking job on SageMaker and Step Functions and wrote its threat model, plus Bedrock GenAI security work.</li>
+  <li>New domain and stack: first merged change on day 23, primary on-call around day 40.</li>
+</ul>
+
+<div class="team"><p><b>Multi-account security tooling</b> <i>· AWS Organizations, SCPs, cross-account IAM</i></p><p class="mono">Sept 2021 – Jul 2024</p></div>
+<ul>
+  <li>Joined as SDE I without a CS degree. Primary on-call for three production services in week 9. Promoted to SDE II in 22 months.</li>
+  <li>In month 6, designed and led an account-metadata service (a Fargate scanner with event-driven updates), co-built with a teammate. Took it through principal engineer review and load-tested it at many times production peak.</li>
+  <li>Led the wind-down of three services, one of them my own. Argued in writing against building a duplicate service; it was paused.</li>
+  <li>Trained security reviewer: about ten design reviews for other teams. 1,400+ code reviews and about 1,000 on-call tickets.</li>
+</ul>
+
+<div class="org"><p><b>Aeon Entertainment, Inc.</b> <span>· Founder and CEO</span></p><p class="mono">Dec 2025 – Present</p></div>
+<ul>
+  <li><b>runnerbox</b> (<a href="https://www.runnerbox.dev">runnerbox.dev</a>, open source, MIT). Throwaway GitHub Actions runners on hardware you own: each job in a fresh container inside a firewalled VM, with reports on what is slow, flaky or broken. Built after my agents ran up $237 of CI in six days.</li>
+  <li><b>Aeon Mixer.</b> Native Rust audio engine driven from TypeScript through a Node addon. Mixes up to 16 mics with a backing track at a 20 to 30 ms mouth-to-speaker target, prebuilt for macOS, Windows and Linux.</li>
+  <li><b>Aeon Karaoke</b> (<a href="https://aeonkaraoke.com">aeonkaraoke.com</a>). Phones are the microphones. TypeScript, Python, Convex, WebRTC. 100+ on the waitlist.</li>
+</ul>
+
+<div class="org"><p><b>Syntexa LLC</b> <span>· Founder</span></p><p class="mono">2025 – Present</p></div>
+<ul>
+  <li><b>Flyleaf</b> (<a href="https://flyleaf.ink">flyleaf.ink</a>). Live, paying AI writing app on Claude, with typed, schema-validated agent tool calls. TypeScript, Rust, Tauri.</li>
+  <li><b>Syntexa Chat</b> (<a href="https://syntexa.chat">syntexa.chat</a>). AI communication coaching, shipped to the iOS and Android stores. React Native, Expo, Convex.</li>
+</ul>
+
+<h2>Earlier</h2>
+<p>Managing Partner, KickStart Finder (technical recruiting), 2016–2021 · Founding team, Go Cashless, 2015–16 · Founder, Jaunster, 2014–15 · Director of Operations, Shiverick Imports, 2012–14</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <b>Agents and AI</b><p>Claude Code orchestration and guardrails, parallel agent worktrees, MCP servers, Bedrock, LLM threat modeling</p>
+  <b>Languages</b><p>TypeScript, Java, Python, Rust, React</p>
+  <b>AWS</b><p>CDK, Lambda, ECS/Fargate, DynamoDB, SNS/SQS, Step Functions, Organizations and SCPs, IAM</p>
+  <b>Leading</b><p>Product requirements, release management, contributor programs, design and security reviews, on-call</p>
+</div>
+
+<h2>Education</h2>
+<p>App Academy, 2021 · CUNY Queens College, BA Applied Mathematics, 2010</p>
+
+</body>
+</html>

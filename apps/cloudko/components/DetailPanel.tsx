@@ -163,7 +163,7 @@ export default function DetailPanel({ entries }: { entries: readonly Entry[] }) 
               <button
                 type="button"
                 onClick={() => sheetRef.current?.close()}
-                className="py-1.5 pl-3 font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.14em] text-faint"
+                className="py-1.5 pl-3 font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.14em] text-faint outline-none focus-visible:text-fg"
               >
                 Close
               </button>

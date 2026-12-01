@@ -16,8 +16,8 @@ const surface = 'rounded-[10px] border border-hair2 bg-panel text-fg';
 /**
  * Shows an entry's details for anything carrying `data-detail="<entry id>"`.
  * With a mouse it is a panel beside the thing being pointed at, gone when the
- * pointer leaves. On touch there is no hover, so a tap opens the same content as
- * a modal instead, which is also where the entry's link lives.
+ * pointer leaves. A finger has no hover, so a tap opens the same content as a
+ * modal instead, which is also where the entry's link lives.
  * Mounted once; rows and strip parts stay server components.
  */
 export default function DetailPanel({ entries }: { entries: readonly Entry[] }) {
@@ -34,17 +34,9 @@ export default function DetailPanel({ entries }: { entries: readonly Entry[] }) 
       return anchor && entry ? { entry, anchor } : null;
     };
 
-    if (!window.matchMedia('(hover: hover)').matches) {
-      const open = (event: MouseEvent) => {
-        const found = find(event.target);
-        if (!found) return;
-        event.preventDefault();
-        setTapped(found.entry);
-      };
-      document.addEventListener('click', open);
-      return () => document.removeEventListener('click', open);
-    }
-
+    // Read from each pointer rather than a media query: a device can have both a
+    // mouse and a touchscreen, and the query only describes one of them.
+    let touching = false;
     let current: HTMLElement | null = null;
     let timer = 0;
 
@@ -57,15 +49,23 @@ export default function DetailPanel({ entries }: { entries: readonly Entry[] }) 
       current = null;
       setPointed(null);
     };
-    const enter = (event: Event) => {
-      const found = find(event.target);
+    const enter = (target: EventTarget | null) => {
+      const found = find(target);
       if (!found || found.anchor === current) return;
       window.clearTimeout(timer);
       if (current) show(found);
       else timer = window.setTimeout(() => show(found), HOVER_DELAY_MS);
     };
+
+    const onPointerDown = (event: PointerEvent) => {
+      touching = event.pointerType !== 'mouse';
+    };
+    const onPointerOver = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') enter(event.target);
+    };
     // Moving straight onto a neighbour swaps the panel in place rather than closing and reopening it.
-    const leave = (event: MouseEvent) => {
+    const onPointerOut = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
       const from = find(event.target);
       if (!from) return;
       const to = find(event.relatedTarget);
@@ -73,17 +73,33 @@ export default function DetailPanel({ entries }: { entries: readonly Entry[] }) 
       if (!to) hide();
       else if (current) show(to);
     };
+    const onFocusIn = (event: FocusEvent) => {
+      if (!touching) enter(event.target);
+    };
+    // A tap has no hover to show details on, so it opens the sheet in place of following the link.
+    const onClick = (event: MouseEvent) => {
+      if (!touching) return;
+      const found = find(event.target);
+      if (!found) return;
+      event.preventDefault();
+      hide();
+      setTapped(found.entry);
+    };
 
-    document.addEventListener('mouseover', enter);
-    document.addEventListener('mouseout', leave);
-    document.addEventListener('focusin', enter);
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('pointerover', onPointerOver);
+    document.addEventListener('pointerout', onPointerOut);
+    document.addEventListener('focusin', onFocusIn);
     document.addEventListener('focusout', hide);
+    document.addEventListener('click', onClick);
     return () => {
       window.clearTimeout(timer);
-      document.removeEventListener('mouseover', enter);
-      document.removeEventListener('mouseout', leave);
-      document.removeEventListener('focusin', enter);
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('pointerover', onPointerOver);
+      document.removeEventListener('pointerout', onPointerOut);
+      document.removeEventListener('focusin', onFocusIn);
       document.removeEventListener('focusout', hide);
+      document.removeEventListener('click', onClick);
     };
   }, [entries]);
 

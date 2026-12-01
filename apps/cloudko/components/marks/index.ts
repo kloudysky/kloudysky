@@ -1,9 +1,8 @@
 import AeonEntertainmentMark from './AeonEntertainmentMark';
 import AeonKaraokeMark from './AeonKaraokeMark';
-import BelovaeMark from './BelovaeMark';
-import CloxMark from './CloxMark';
+import AeonMixerMark from './AeonMixerMark';
 import FlyleafMark from './FlyleafMark';
-import OpenintelMark from './OpenintelMark';
+import RunnerboxMark from './RunnerboxMark';
 import SyntexaMark from './SyntexaMark';
 
 /**
@@ -13,10 +12,9 @@ import SyntexaMark from './SyntexaMark';
 export const marks = {
   aeonEntertainment: AeonEntertainmentMark,
   aeonKaraoke: AeonKaraokeMark,
-  belovae: BelovaeMark,
-  clox: CloxMark,
+  aeonMixer: AeonMixerMark,
   flyleaf: FlyleafMark,
-  openintel: OpenintelMark,
+  runnerbox: RunnerboxMark,
   syntexa: SyntexaMark,
 } as const;
 

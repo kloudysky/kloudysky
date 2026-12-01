@@ -208,6 +208,17 @@ html {
   animation: strip-fade 0.45s ease-out calc(var(--s) / var(--total) * var(--draw) + var(--wait)) both;
 }
 
+/* At phone width a tick's label would land on its lane's span labels, so it sits above the tick instead. */
+@media (max-width: 639px) {
+  .strip-track .strip-wide-only {
+    display: none;
+  }
+
+  .strip-tick span {
+    margin-top: -13px;
+  }
+}
+
 @media (min-width: 640px) {
   .strip-lane {
     grid-template-columns: 58px 1fr;

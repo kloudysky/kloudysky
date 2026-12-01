@@ -5,7 +5,7 @@ type SectionLabelProps = {
   children: React.ReactNode;
   mark?: MarkKey | null;
   role?: string;
-  /** Right-aligned on the rule. Used for legal structure. */
+  /** Right-aligned on the rule. Dropped at phone width, where the heading needs the room. */
   meta?: string | null;
 };
 
@@ -16,7 +16,7 @@ export default function SectionLabel({ children, mark, role, meta }: SectionLabe
       {children}
       {role && <span className="opacity-70">{role}</span>}
       <span aria-hidden className="h-px flex-1 bg-hair" />
-      {meta && <span className="shrink-0 opacity-70">{meta}</span>}
+      {meta && <span className="hidden shrink-0 opacity-70 sm:inline">{meta}</span>}
     </h2>
   );
 }

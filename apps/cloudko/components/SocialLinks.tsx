@@ -21,6 +21,15 @@ export default function SocialLinks() {
       <li>
         <EmailLink className={`${button} cursor-pointer`} />
       </li>
+      <li>
+        <a
+          href={contact.resume.href}
+          download
+          className={`${button} w-auto border-faint px-2.5 font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.1em]`}
+        >
+          {contact.resume.label}
+        </a>
+      </li>
     </ul>
   );
 }

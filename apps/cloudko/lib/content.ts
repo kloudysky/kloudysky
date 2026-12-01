@@ -295,6 +295,8 @@ export const emailReversed = 'oi.yksyduolk@mada';
 
 export const contact = {
   followLabel: 'Come find me',
+  /** Built from resume/resume.html. See the note at the top of that file. */
+  resume: { label: 'Resume', href: '/adam-cloud-ko-resume.pdf' },
   socials: [
     { name: 'X', href: 'https://x.com/cloud_ko_', icon: 'x' },
     { name: 'Bluesky', href: 'https://bsky.app/profile/kloudysky.io', icon: 'bluesky' },
@@ -303,5 +305,6 @@ export const contact = {
   ],
 } satisfies {
   readonly followLabel: string;
+  readonly resume: { readonly label: string; readonly href: string };
   readonly socials: readonly { name: string; href: string; icon: SocialIconKey }[];
 };

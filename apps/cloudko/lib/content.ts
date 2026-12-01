@@ -116,34 +116,36 @@ export const sections: readonly Section[] = [
     entries: [
       {
         id: 'agents',
-        name: 'Agentic development environment',
+        name: 'ADE (Agentic Development Environment)',
         label: 'product lead, co-started with one engineer',
         href: null,
         when: 'Aug 2026 to now, beside my main role',
         description:
-          'I lead the product, the client architecture and the release process for an internal tool for running coding agents. I wrote the requirements, set up the contributor program and review what other teams merge. The code is written by agents I direct.',
+          'I lead the product, the client architecture and the release process for the environment hundreds of Amazon and AWS engineers use every day for real development. I wrote the requirements, set up the contributor program and review what other teams merge. The code is written by agents I direct.',
         details: [
           'Wrote the product requirements: tenets and testable requirements.',
           'Set up a contributor program with reserved areas and a two-working-day review turnaround. Engineers from other teams have merged code.',
           'Own releases: signed, self-updating builds, promoted to stable only after a launch test passes.',
           'Planned and ran the move to a new core engine in two days. The import skipped nothing.',
           'Run dozens of agent sessions at once. 2,200+ merged changes in under four months, one revert in 2,600+ commits. I fix forward.',
-          'Built on the open-source T3 Code base. "Hundreds" is my own count.',
+          'Spreading across Amazon and AWS.',
+          'Built on the open-source T3 Code base.',
         ],
         stack: ['Product', 'Architecture', 'Releases', 'Claude Code', 'T3 Code'],
-        metric: { value: 'Hundreds', label: 'of engineers tried it', size: 'lg' },
+        metric: { value: 'Hundreds', label: 'of engineers use it daily', size: 'lg' },
         badge: { year: '26' },
       },
       {
         id: 'ec2',
         name: 'EC2 capacity planning',
-        label: 'internal services',
+        label: 'CPU and GPU, all of Amazon',
         href: null,
         when: 'Apr 2025 to now',
         description:
-          'Led design and delivery of a production milestone in a cross-team migration, across packages owned by several teams. Designed a faster capacity delivery path and built it with teammates.',
+          'My team manages CPU and, more importantly, GPU capacity across all of Amazon. We are driving efficient capacity assurance and planning for GPU with Bedrock. I led a production milestone in a cross-team migration and designed a faster capacity delivery path.',
         details: [
-          'Re-scoped the milestone with evidence in design review. Reviewers adopted the new scope.',
+          'The milestone spanned packages owned by several teams. Re-scoped it with evidence in design review, and reviewers adopted the new scope.',
+          'Built the faster capacity delivery path with teammates.',
           "Traced failed cost transfers to another team's dependency and got that team to fix it.",
           'Ran a bulk reclaim of reserved capacity in many batches with zero failures.',
           'Set up the shared coding-agent configuration for the team. Primary on-call.',
@@ -252,7 +254,7 @@ export const timeline = {
     },
     {
       label: 'Agents',
-      parts: [{ from: '2026-08', to: null, label: 'product lead', entry: 'agents', tone: 'lit' }],
+      parts: [{ from: '2026-08', to: null, label: 'ADE', entry: 'agents', tone: 'lit' }],
     },
     {
       label: 'Aeon',

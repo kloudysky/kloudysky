@@ -19,7 +19,11 @@ export type Entry = {
   readonly badge: { readonly mark: MarkKey; readonly accent: string | null } | { readonly year: string } | null;
 };
 
+/** How a section is named at the bottom of the screen before a visitor reaches it. The id is its anchor. */
+export type Cue = { readonly id: string; readonly label: string; readonly detail: string };
+
 export type Section = {
+  readonly cue: Cue;
   readonly name: string;
   readonly role: string;
   /** Right-aligned on the rule. */
@@ -55,6 +59,7 @@ export const closing = 'The powerful play goes on. These are my contributing ver
 
 export const sections: readonly Section[] = [
   {
+    cue: { id: 'aeon', label: 'Aeon Entertainment', detail: '3 products' },
     name: 'Aeon Entertainment, Inc.',
     role: 'Founder & CEO',
     meta: 'Delaware C Corp',
@@ -112,6 +117,7 @@ export const sections: readonly Section[] = [
     ],
   },
   {
+    cue: { id: 'amazon', label: 'Amazon', detail: '4 roles, 2021 to now' },
     name: 'Amazon',
     role: 'Software Development Engineer II',
     meta: '2021 to now',
@@ -124,7 +130,7 @@ export const sections: readonly Section[] = [
         href: null,
         when: 'Aug 2026 to now, beside my main role',
         description:
-          'I lead the product, the client architecture and the release process for the environment thousands of Amazon and AWS engineers use every day for real development. I wrote the requirements, set up the contributor program and review what other teams merge. The code is written by agents I direct.',
+          'Thousands of Amazon and AWS engineers use it every day for real development. We forked it from the open-source T3 Code in October 2026 and still pull in its improvements and features. I co-started it with one engineer and lead the product, the client architecture and the releases. The code is written by agents I direct.',
         details: [
           'Wrote the product requirements: tenets and testable requirements.',
           'Set up a contributor program with reserved areas and a two-working-day review turnaround. Engineers from other teams have merged code.',
@@ -132,7 +138,6 @@ export const sections: readonly Section[] = [
           'Planned and ran the move to a new core engine in two days. The import skipped nothing.',
           'Run dozens of agent sessions at once. 2,200+ merged changes in under four months, one revert in 2,600+ commits. I fix forward.',
           'Spreading across Amazon and AWS.',
-          'Built on the open-source T3 Code base.',
         ],
         stack: ['Product', 'Architecture', 'Releases', 'Claude Code', 'T3 Code'],
         metric: { value: 'Thousands', label: 'of engineers use it daily', size: 'lg' },
@@ -192,6 +197,7 @@ export const sections: readonly Section[] = [
     ],
   },
   {
+    cue: { id: 'syntexa', label: 'Syntexa', detail: '2 products' },
     name: 'Syntexa LLC',
     role: 'Founder',
     meta: null,
@@ -278,6 +284,7 @@ export const timeline = {
 export const posts: readonly Post[] = [];
 
 export const earlier = {
+  cue: { id: 'earlier', label: 'Earlier', detail: '2012 to 2021' },
   summary:
     'Before engineering I ran a technical recruiting firm for five years. I know what the other side of this page looks like.',
   roles: [

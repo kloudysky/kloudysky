@@ -8,6 +8,7 @@
 
 html {
   background: #08080a;
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -251,6 +252,10 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .js .reveal,
   .js .rail-lift > * {
     opacity: 1 !important;

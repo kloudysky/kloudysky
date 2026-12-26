@@ -4,7 +4,7 @@ import SocialLinks from './SocialLinks';
 
 export default function Rail() {
   return (
-    <aside className="rail-lift flex flex-col border-b border-hair px-5 pb-6 pt-7 sm:sticky sm:top-0 sm:self-start sm:border-b-0 sm:border-r sm:px-8 sm:pb-9 sm:pt-11">
+    <aside className="rail-lift flex flex-col border-b border-hair px-5 pb-6 pt-7 sm:sticky sm:top-0 sm:self-start sm:border-b-0 sm:px-8 sm:pb-9 sm:pt-11">
       {/*
         mark.png is a CSS background, so the canvas is the only element in the box
         and is unambiguously what you are looking at. Without JS the background

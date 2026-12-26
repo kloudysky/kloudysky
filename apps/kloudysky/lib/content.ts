@@ -20,10 +20,10 @@ export const studio = {
 
 export const products = [
   {
-    name: 'Aeon Karaoke',
-    href: 'https://aeonkaraoke.com',
+    name: 'Kloudtracks',
+    href: 'https://kloudtracks.com',
     description: 'Karaoke for a room singing together.',
-    status: 'Waitlist',
+    status: 'Launching',
     accent: '#ffffff',
   },
   {
@@ -50,7 +50,7 @@ export const products = [
   {
     name: 'openintel',
     href: 'https://github.com/Kloudy-Sky/openintel',
-    description: 'Search in one SQLite file, with no servers.',
+    description: 'Screens and journals for your trading agent.',
     status: 'Open source',
     accent: '#e8834a',
   },

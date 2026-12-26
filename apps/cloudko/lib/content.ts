@@ -262,7 +262,7 @@ export const timeline = {
     {
       label: 'Aeon',
       parts: [
-        { from: '2025-12', to: null, label: 'Kloudtracks', entry: 'kloudtracks', tone: 'spectrum' },
+        { from: '2025-12', to: null, label: 'Karaoke', entry: 'kloudtracks', tone: 'spectrum' },
         { at: '2026-10', label: 'Mixer', entry: 'mixer', hideLabelOnPhone: true },
         { at: '2026-11', label: '', entry: 'runnerbox' },
       ],

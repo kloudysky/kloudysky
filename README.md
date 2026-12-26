@@ -1,28 +1,16 @@
-```
-                    ✦
-          .  ·            *        .
-      *          ✦    .        ·
-            .        *    ✦
-   ·    *                        .
-          ╭───────────────────╮
-     ✦    │      cloudko      │    *
-          ╰───────────────────╯
-      .        ·    ✦            *
-            *          .    ·
-        ✦        .            ✦
-                    ·
-```
+# What will your verse be?
 
-`Building things that make life a little better.`
+I studied math, worked for an importer, started a few companies that didn't make it, ran a recruiting firm for five years, and then learned to code. It made no sense at the time.
 
-I'm Cloud. Here's what I'm working on:
+I've loved karaoke since I was a kid. Now I'm building [Kloudtracks](https://kloudtracks.com), karaoke for people who are scared to sing.
 
-- **[Kloudtracks](https://kloudtracks.com)**: karaoke for people who are scared to sing. Your phone is the mic and your laptop is the stage. The apps aren't out yet.
-- **[runnerbox](https://github.com/aeonentertainment/runnerbox)**: run GitHub Actions on a machine you own, and see which jobs are slow, flaky or broken. Open source, early.
-- **[OpenIntel](https://github.com/Kloudy-Sky/openintel)**: screens, gates and journals for your trading agent. It never picks and never trades.
+I open source the tools I make along the way:
 
-I post the work as it happens, including what breaks, on [X](https://x.com/cloud_ko_).
+- [runnerbox](https://github.com/aeonentertainment/runnerbox) runs your GitHub Actions on a machine you own
+- [OpenIntel](https://github.com/Kloudy-Sky/openintel) helps you think through a trade before you make it
 
----
+There's an old word, dharma, for the work that is yours to do. If there's something you keep going back to, I hope you make it.
 
-[x](https://x.com/cloud_ko_) · [linkedin](https://linkedin.com/in/kloudysky) · [site](https://cloudko.dev)
+*"The powerful play goes on, and you may contribute a verse."* Walt Whitman
+
+[X](https://x.com/cloud_ko_) · [cloudko.dev](https://cloudko.dev) · [LinkedIn](https://linkedin.com/in/kloudysky)

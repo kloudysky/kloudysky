@@ -48,7 +48,7 @@ export const intro = {
   name: 'Cloud Ko',
   location: 'Austin, Texas',
   thesis: 'Engineering is what I do. Not what I live for.',
-  sub: 'Engineer at Amazon, five years in. Founder of Aeon Entertainment. Father of 2 doppelgängers.',
+  sub: 'Engineer at Amazon, five years in. Founder of Kloudtracks. Father of 2 doppelgängers.',
 } as const;
 
 export const closing = 'The powerful play goes on. These are my contributing verses.';
@@ -61,10 +61,10 @@ export const sections: readonly Section[] = [
     mark: 'aeonEntertainment',
     entries: [
       {
-        id: 'karaoke',
-        name: 'Aeon Karaoke',
-        label: 'aeonkaraoke.com',
-        href: 'https://aeonkaraoke.com',
+        id: 'kloudtracks',
+        name: 'Kloudtracks',
+        label: 'kloudtracks.com',
+        href: 'https://kloudtracks.com',
         when: 'Dec 2025 to now',
         description: 'Everyone sounds good, so nobody has to sit out. That was the whole idea.',
         details: [
@@ -73,7 +73,7 @@ export const sections: readonly Section[] = [
         ],
         stack: ['TypeScript', 'Python', 'Convex', 'WebRTC'],
         metric: { value: '100+', label: 'waitlist', size: 'lg' },
-        badge: { mark: 'aeonKaraoke', accent: null },
+        badge: { mark: 'kloudtracks', accent: null },
       },
       {
         id: 'mixer',
@@ -124,7 +124,7 @@ export const sections: readonly Section[] = [
         href: null,
         when: 'Aug 2026 to now, beside my main role',
         description:
-          'I lead the product, the client architecture and the release process for the environment hundreds of Amazon and AWS engineers use every day for real development. I wrote the requirements, set up the contributor program and review what other teams merge. The code is written by agents I direct.',
+          'I lead the product, the client architecture and the release process for the environment thousands of Amazon and AWS engineers use every day for real development. I wrote the requirements, set up the contributor program and review what other teams merge. The code is written by agents I direct.',
         details: [
           'Wrote the product requirements: tenets and testable requirements.',
           'Set up a contributor program with reserved areas and a two-working-day review turnaround. Engineers from other teams have merged code.',
@@ -135,7 +135,7 @@ export const sections: readonly Section[] = [
           'Built on the open-source T3 Code base.',
         ],
         stack: ['Product', 'Architecture', 'Releases', 'Claude Code', 'T3 Code'],
-        metric: { value: 'Hundreds', label: 'of engineers use it daily', size: 'lg' },
+        metric: { value: 'Thousands', label: 'of engineers use it daily', size: 'lg' },
         badge: { year: '26' },
       },
       {
@@ -262,7 +262,7 @@ export const timeline = {
     {
       label: 'Aeon',
       parts: [
-        { from: '2025-12', to: null, label: 'Karaoke', entry: 'karaoke', tone: 'spectrum' },
+        { from: '2025-12', to: null, label: 'Karaoke', entry: 'kloudtracks', tone: 'spectrum' },
         { at: '2026-10', label: 'Mixer', entry: 'mixer', hideLabelOnPhone: true },
         { at: '2026-11', label: '', entry: 'runnerbox' },
       ],

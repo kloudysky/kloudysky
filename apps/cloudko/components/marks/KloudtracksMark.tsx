@@ -1,9 +1,9 @@
 type MarkProps = { className?: string };
 
-/** Canonical Aeon Karaoke spiral, copied from aeon-karaoke/docs/brand/assets. Its brand doc says never recolour it. */
-export default function AeonKaraokeMark({ className }: MarkProps) {
+/** Canonical Kloudtracks spiral, copied from aeon-karaoke/docs/brand/assets. Its brand doc says never recolour it. */
+export default function KloudtracksMark({ className }: MarkProps) {
   return (
-    <svg viewBox="0 0 1024 1024" className={className} role="img" aria-label="Aeon Karaoke">
+    <svg viewBox="0 0 1024 1024" className={className} role="img" aria-label="Kloudtracks">
       <clipPath id="ak-disc"><circle cx="512" cy="512" r="512"/></clipPath>
       <clipPath id="ak-blue"><circle cx="512" cy="512" r="189"/></clipPath>
       <g clipPath="url(#ak-disc)">

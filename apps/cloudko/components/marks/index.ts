@@ -1,7 +1,7 @@
 import AeonEntertainmentMark from './AeonEntertainmentMark';
-import AeonKaraokeMark from './AeonKaraokeMark';
 import AeonMixerMark from './AeonMixerMark';
 import FlyleafMark from './FlyleafMark';
+import KloudtracksMark from './KloudtracksMark';
 import RunnerboxMark from './RunnerboxMark';
 import SyntexaMark from './SyntexaMark';
 
@@ -11,9 +11,9 @@ import SyntexaMark from './SyntexaMark';
  */
 export const marks = {
   aeonEntertainment: AeonEntertainmentMark,
-  aeonKaraoke: AeonKaraokeMark,
   aeonMixer: AeonMixerMark,
   flyleaf: FlyleafMark,
+  kloudtracks: KloudtracksMark,
   runnerbox: RunnerboxMark,
   syntexa: SyntexaMark,
 } as const;

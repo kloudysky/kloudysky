@@ -2,7 +2,7 @@
 
 I studied math, worked for an importer, started a few companies that didn't make it, ran a recruiting firm for five years, and then learned to code. It made no sense at the time.
 
-I've loved karaoke since I was a kid. Now I'm building [Kloudtracks](https://kloudtracks.com), karaoke for people who are scared to sing.
+I've loved karaoke since I was a kid. Now I'm building [Kloudtracks](https://kloudtracks.com), karaoke for people who love to sing, whether you're good at it or think you sound terrible.
 
 I open source the tools I make along the way:
 
